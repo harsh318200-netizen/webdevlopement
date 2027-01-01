@@ -105,14 +105,47 @@
     }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       margin-top: 30px;
-      padding: 64px;
+      padding: 70px 64px;
       border-radius: 30px;
       background: var(--surface);
       box-shadow: 0 18px 55px rgba(36, 42, 75, .09);
     }
 
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -140px;
+      background: var(--soft);
+    }
+
+    .hero::after {
+      width: 170px;
+      height: 170px;
+      right: 100px;
+      bottom: -100px;
+      background: var(--accent);
+      opacity: .3;
+    }
+
+    .hero-content { max-width: 660px; position: relative; z-index: 1; }
+
     .eyebrow {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 8px 13px;
+      border-radius: 30px;
+      background: var(--soft);
       color: var(--primary);
       font-size: 12px;
       font-weight: bold;
@@ -121,16 +154,18 @@
     }
 
     h1 {
-      margin: 20px 0;
+      margin: 0;
       color: var(--text);
-      font-size: 72px;
-      line-height: 1;
+      font-size: 76px;
+      line-height: .98;
+      letter-spacing: -.06em;
     }
 
     h1 span { color: var(--primary); }
 
     .intro {
       max-width: 540px;
+      margin: 24px 0 28px;
       color: var(--muted);
       font-size: 17px;
       line-height: 1.7;
@@ -146,6 +181,7 @@
       font-size: 14px;
       font-weight: bold;
       text-decoration: none;
+      box-shadow: 0 8px 18px rgba(80, 65, 180, .18);
     }
 
     .theme-panel {
@@ -183,6 +219,35 @@
     #theme-forest:checked ~ .site label[for="theme-forest"] {
       border-color: var(--primary);
     }
+
+    .features {
+      margin: 26px auto 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 22px;
+      border: 1px solid rgba(108, 77, 246, .12);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 14px;
+      background: var(--soft);
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .feature h2 { margin: 0 0 8px; color: var(--text); font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -199,10 +264,12 @@
 
     <main>
       <section class="hero">
-        <p class="eyebrow">A little color goes a long way</p>
-        <h1>Make your<br>world <span>brighter.</span></h1>
-        <p class="intro">Choose a palette and make this page your own.</p>
-        <a class="button" href="#themes">Choose a color</a>
+        <div class="hero-content">
+          <p class="eyebrow">A little color goes a long way</p>
+          <h1>Make your<br>world <span>brighter.</span></h1>
+          <p class="intro">Pick a palette and watch the whole page change. This colorful little demo uses CSS variables to keep every theme in sync.</p>
+          <a class="button" href="#themes">Choose a color</a>
+        </div>
       </section>
     </main>
 
@@ -214,6 +281,24 @@
         <label class="swatch" for="theme-sunset"><span class="swatch-dot sunset-dot"></span>Sunset</label>
         <label class="swatch" for="theme-forest"><span class="swatch-dot forest-dot"></span>Forest</label>
       </div>
+    </section>
+
+    <section class="features">
+      <article class="feature">
+        <div class="feature-icon">✦</div>
+        <h2>Pick a mood</h2>
+        <p>Try a bright berry blend, a cool ocean palette, a warm sunset, or a fresh forest look.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">◉</div>
+        <h2>One palette, everywhere</h2>
+        <p>CSS variables update the page background, text, buttons, and accents together.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">↗</div>
+        <h2>Built with CSS</h2>
+        <p>Choose a theme using the controls above. No JavaScript is needed.</p>
+      </article>
     </section>
   </div>
 </body>

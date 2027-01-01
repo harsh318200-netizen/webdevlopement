@@ -12,6 +12,14 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
+    .theme-choice {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
     .site {
       --page-bg: #f4f5fb;
       --surface: #ffffff;
@@ -25,6 +33,36 @@
       min-height: 100vh;
       color: var(--text);
       background: var(--page-bg);
+    }
+
+    #theme-ocean:checked ~ .site {
+      --page-bg: #e8f8fc;
+      --text: #123342;
+      --muted: #52717d;
+      --primary: #087eaa;
+      --secondary: #18b9a6;
+      --accent: #ffbd59;
+      --soft: #d6f3f8;
+    }
+
+    #theme-sunset:checked ~ .site {
+      --page-bg: #fff3ed;
+      --text: #482c36;
+      --muted: #85666a;
+      --primary: #e94f68;
+      --secondary: #ff9d43;
+      --accent: #edcf58;
+      --soft: #ffe2d8;
+    }
+
+    #theme-forest:checked ~ .site {
+      --page-bg: #edf7ef;
+      --text: #183b31;
+      --muted: #5a786b;
+      --primary: #21845e;
+      --secondary: #81bd62;
+      --accent: #e5bd4c;
+      --soft: #dcf0df;
     }
 
     .nav, main, .theme-panel {
@@ -120,17 +158,39 @@
 
     .swatches { display: flex; gap: 10px; }
 
-    .swatches button {
+    .swatch {
       padding: 12px 16px;
-      border: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid transparent;
       border-radius: 12px;
       background: var(--surface);
       color: var(--text);
       font-weight: bold;
+      cursor: pointer;
+    }
+
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .berry-dot { background: linear-gradient(135deg, #6c4df6, #ff6d9c); }
+    .ocean-dot { background: linear-gradient(135deg, #087eaa, #18b9a6); }
+    .sunset-dot { background: linear-gradient(135deg, #e94f68, #ff9d43); }
+    .forest-dot { background: linear-gradient(135deg, #21845e, #81bd62); }
+
+    #theme-purple:checked ~ .site label[for="theme-purple"],
+    #theme-ocean:checked ~ .site label[for="theme-ocean"],
+    #theme-sunset:checked ~ .site label[for="theme-sunset"],
+    #theme-forest:checked ~ .site label[for="theme-forest"] {
+      border-color: var(--primary);
     }
   </style>
 </head>
 <body>
+  <input class="theme-choice" type="radio" name="theme" id="theme-purple" checked>
+  <input class="theme-choice" type="radio" name="theme" id="theme-ocean">
+  <input class="theme-choice" type="radio" name="theme" id="theme-sunset">
+  <input class="theme-choice" type="radio" name="theme" id="theme-forest">
+
   <div class="site">
     <header class="nav">
       <div class="brand"><span class="brand-mark">C</span> Color Studio</div>
@@ -149,10 +209,10 @@
     <section class="theme-panel" id="themes">
       <strong>Choose your palette</strong>
       <div class="swatches">
-        <button type="button">Berry</button>
-        <button type="button">Ocean</button>
-        <button type="button">Sunset</button>
-        <button type="button">Forest</button>
+        <label class="swatch" for="theme-purple"><span class="swatch-dot berry-dot"></span>Berry</label>
+        <label class="swatch" for="theme-ocean"><span class="swatch-dot ocean-dot"></span>Ocean</label>
+        <label class="swatch" for="theme-sunset"><span class="swatch-dot sunset-dot"></span>Sunset</label>
+        <label class="swatch" for="theme-forest"><span class="swatch-dot forest-dot"></span>Forest</label>
       </div>
     </section>
   </div>

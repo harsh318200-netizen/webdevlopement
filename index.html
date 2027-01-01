@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color Studio</title>
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
+      background: #f4f5fb;
     }
 
     .theme-choice {
@@ -18,6 +21,7 @@
       height: 1px;
       overflow: hidden;
       clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
 
     .site {
@@ -33,10 +37,12 @@
       min-height: 100vh;
       color: var(--text);
       background: var(--page-bg);
+      transition: background .35s ease, color .35s ease;
     }
 
     #theme-ocean:checked ~ .site {
       --page-bg: #e8f8fc;
+      --surface: #ffffff;
       --text: #123342;
       --muted: #52717d;
       --primary: #087eaa;
@@ -47,6 +53,7 @@
 
     #theme-sunset:checked ~ .site {
       --page-bg: #fff3ed;
+      --surface: #fffaf6;
       --text: #482c36;
       --muted: #85666a;
       --primary: #e94f68;
@@ -57,6 +64,7 @@
 
     #theme-forest:checked ~ .site {
       --page-bg: #edf7ef;
+      --surface: #fbfffb;
       --text: #183b31;
       --muted: #5a786b;
       --primary: #21845e;
@@ -65,17 +73,14 @@
       --soft: #dcf0df;
     }
 
-    .nav, main, .theme-panel {
-      width: min(1120px, calc(100% - 40px));
-      margin-right: auto;
-      margin-left: auto;
-    }
-
     .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
       padding: 24px 0;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
@@ -85,6 +90,7 @@
       color: var(--text);
       font-size: 19px;
       font-weight: 800;
+      letter-spacing: -.04em;
     }
 
     .brand-mark {
@@ -97,24 +103,26 @@
       color: white;
     }
 
-    .nav a {
+    .nav-link {
       color: var(--muted);
       text-decoration: none;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 30px auto 0;
+      padding: clamp(30px, 7vw, 76px);
       position: relative;
       overflow: hidden;
-      margin-top: 30px;
-      padding: 70px 64px;
       border-radius: 30px;
       background: var(--surface);
       box-shadow: 0 18px 55px rgba(36, 42, 75, .09);
     }
 
-    .hero::before, .hero::after {
+    .hero::before,
+    .hero::after {
       content: "";
       position: absolute;
       border-radius: 50%;
@@ -138,7 +146,11 @@
       opacity: .3;
     }
 
-    .hero-content { max-width: 660px; position: relative; z-index: 1; }
+    .hero-content {
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
 
     .eyebrow {
       display: inline-block;
@@ -148,7 +160,7 @@
       background: var(--soft);
       color: var(--primary);
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 800;
       letter-spacing: .11em;
       text-transform: uppercase;
     }
@@ -156,12 +168,14 @@
     h1 {
       margin: 0;
       color: var(--text);
-      font-size: 76px;
+      font-size: clamp(42px, 8vw, 82px);
       line-height: .98;
-      letter-spacing: -.06em;
+      letter-spacing: -.07em;
     }
 
-    h1 span { color: var(--primary); }
+    h1 span {
+      color: var(--primary);
+    }
 
     .intro {
       max-width: 540px;
@@ -173,42 +187,61 @@
 
     .button {
       display: inline-block;
-      margin-top: 12px;
       padding: 14px 21px;
       border-radius: 12px;
       background: var(--primary);
       color: white;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 8px 18px rgba(80, 65, 180, .18);
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--primary), transparent 72%);
     }
 
     .theme-panel {
-      margin-top: 30px;
+      width: min(1120px, calc(100% - 40px));
+      margin: 30px auto 0;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 18px;
+      flex-wrap: wrap;
     }
 
-    .swatches { display: flex; gap: 10px; }
+    .theme-title {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .swatch {
-      padding: 12px 16px;
+      min-height: 42px;
+      padding: 0 15px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       border: 2px solid transparent;
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--surface);
       color: var(--text);
-      font-weight: bold;
       cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; }
-    .berry-dot { background: linear-gradient(135deg, #6c4df6, #ff6d9c); }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .purple-dot { background: linear-gradient(135deg, #6c4df6, #ff6d9c); }
     .ocean-dot { background: linear-gradient(135deg, #087eaa, #18b9a6); }
     .sunset-dot { background: linear-gradient(135deg, #e94f68, #ff9d43); }
     .forest-dot { background: linear-gradient(135deg, #21845e, #81bd62); }
@@ -221,6 +254,7 @@
     }
 
     .features {
+      width: min(1120px, calc(100% - 40px));
       margin: 26px auto 60px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -229,7 +263,7 @@
 
     .feature {
       padding: 22px;
-      border: 1px solid rgba(108, 77, 246, .12);
+      border: 1px solid color-mix(in srgb, var(--primary), transparent 88%);
       border-radius: 20px;
       background: var(--surface);
     }
@@ -246,8 +280,27 @@
       font-size: 20px;
     }
 
-    .feature h2 { margin: 0 0 8px; color: var(--text); font-size: 17px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .feature h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .nav { width: min(100% - 28px, 1120px); }
+      .hero, .theme-panel, .features { width: min(100% - 28px, 1120px); }
+      .hero { margin-top: 12px; border-radius: 23px; }
+      .features { grid-template-columns: 1fr; }
+      .swatch { padding: 0 11px; }
+      .nav-link { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -259,7 +312,7 @@
   <div class="site">
     <header class="nav">
       <div class="brand"><span class="brand-mark">C</span> Color Studio</div>
-      <a href="#themes">Explore themes</a>
+      <a class="nav-link" href="#themes">Explore themes</a>
     </header>
 
     <main>
@@ -271,35 +324,35 @@
           <a class="button" href="#themes">Choose a color</a>
         </div>
       </section>
+
+      <section class="theme-panel" id="themes" aria-label="Choose a color theme">
+        <div class="theme-title">Choose your palette</div>
+        <div class="swatches">
+          <label class="swatch" for="theme-purple"><span class="swatch-dot purple-dot"></span>Berry</label>
+          <label class="swatch" for="theme-ocean"><span class="swatch-dot ocean-dot"></span>Ocean</label>
+          <label class="swatch" for="theme-sunset"><span class="swatch-dot sunset-dot"></span>Sunset</label>
+          <label class="swatch" for="theme-forest"><span class="swatch-dot forest-dot"></span>Forest</label>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Color Studio features">
+        <article class="feature">
+          <div class="feature-icon">✦</div>
+          <h2>Pick a mood</h2>
+          <p>Try a bright berry blend, a cool ocean palette, a warm sunset, or a fresh forest look.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">◉</div>
+          <h2>One palette, everywhere</h2>
+          <p>CSS custom properties update the page background, text, buttons, and accents together.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">↗</div>
+          <h2>Built with CSS</h2>
+          <p>Choose a theme using the controls above. The palette switch works with HTML and CSS alone.</p>
+        </article>
+      </section>
     </main>
-
-    <section class="theme-panel" id="themes">
-      <strong>Choose your palette</strong>
-      <div class="swatches">
-        <label class="swatch" for="theme-purple"><span class="swatch-dot berry-dot"></span>Berry</label>
-        <label class="swatch" for="theme-ocean"><span class="swatch-dot ocean-dot"></span>Ocean</label>
-        <label class="swatch" for="theme-sunset"><span class="swatch-dot sunset-dot"></span>Sunset</label>
-        <label class="swatch" for="theme-forest"><span class="swatch-dot forest-dot"></span>Forest</label>
-      </div>
-    </section>
-
-    <section class="features">
-      <article class="feature">
-        <div class="feature-icon">✦</div>
-        <h2>Pick a mood</h2>
-        <p>Try a bright berry blend, a cool ocean palette, a warm sunset, or a fresh forest look.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon">◉</div>
-        <h2>One palette, everywhere</h2>
-        <p>CSS variables update the page background, text, buttons, and accents together.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon">↗</div>
-        <h2>Built with CSS</h2>
-        <p>Choose a theme using the controls above. No JavaScript is needed.</p>
-      </article>
-    </section>
   </div>
 </body>
 </html>

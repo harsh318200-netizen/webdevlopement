@@ -1,15 +1,11 @@
-p{
-    background-color: aquamarine;
+.red{
+ color: red;
 }
 
-a{
-    background-color: rgb(242, 160, 122);
-}
-
-div{
+.bg-yellow{
     background-color: yellow;
 }
 
-span{
-    background-color: rgb(198, 165, 230);
+#firstdiv{
+    /* background-color: red; */
 }

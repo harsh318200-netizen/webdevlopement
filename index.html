@@ -1,167 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netflix India – Watch TV Shows Online, Watch Movies Online</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f5fb;
+    }
+
+    .theme-choice {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .site {
+      --page-bg: #f4f5fb;
+      --surface: #ffffff;
+      --text: #20243b;
+      --muted: #69708a;
+      --primary: #6c4df6;
+      --secondary: #ff6d9c;
+      --accent: #ffca65;
+      --soft: #ece9ff;
+
+      min-height: 100vh;
+      color: var(--text);
+      background: var(--page-bg);
+      transition: background .35s ease, color .35s ease;
+    }
+
+    #theme-ocean:checked ~ .site {
+      --page-bg: #e8f8fc;
+      --surface: #ffffff;
+      --text: #123342;
+      --muted: #52717d;
+      --primary: #087eaa;
+      --secondary: #18b9a6;
+      --accent: #ffbd59;
+      --soft: #d6f3f8;
+    }
+
+    #theme-sunset:checked ~ .site {
+      --page-bg: #fff3ed;
+      --surface: #fffaf6;
+      --text: #482c36;
+      --muted: #85666a;
+      --primary: #e94f68;
+      --secondary: #ff9d43;
+      --accent: #edcf58;
+      --soft: #ffe2d8;
+    }
+
+    #theme-forest:checked ~ .site {
+      --page-bg: #edf7ef;
+      --surface: #fbfffb;
+      --text: #183b31;
+      --muted: #5a786b;
+      --primary: #21845e;
+      --secondary: #81bd62;
+      --accent: #e5bd4c;
+      --soft: #dcf0df;
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 30px auto 0;
+      padding: clamp(30px, 7vw, 76px);
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: 0 18px 55px rgba(36, 42, 75, .09);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -140px;
+      background: var(--soft);
+    }
+
+    .hero::after {
+      width: 170px;
+      height: 170px;
+      right: 100px;
+      bottom: -100px;
+      background: var(--accent);
+      opacity: .3;
+    }
+
+    .hero-content {
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 8px 13px;
+      border-radius: 30px;
+      background: var(--soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: .98;
+      letter-spacing: -.07em;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .intro {
+      max-width: 540px;
+      margin: 24px 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 21px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px
+        color-mix(in srgb, var(--primary), transparent 72%);
+    }
+
+    .theme-panel {
+      width: min(1120px, calc(100% - 40px));
+      margin: 30px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .theme-title {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      min-height: 42px;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 2px solid transparent;
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .purple-dot {
+      background: linear-gradient(135deg, #6c4df6, #ff6d9c);
+    }
+
+    .ocean-dot {
+      background: linear-gradient(135deg, #087eaa, #18b9a6);
+    }
+
+    .sunset-dot {
+      background: linear-gradient(135deg, #e94f68, #ff9d43);
+    }
+
+    .forest-dot {
+      background: linear-gradient(135deg, #21845e, #81bd62);
+    }
+
+    #theme-purple:checked ~ .site label[for="theme-purple"],
+    #theme-ocean:checked ~ .site label[for="theme-ocean"],
+    #theme-sunset:checked ~ .site label[for="theme-sunset"],
+    #theme-forest:checked ~ .site label[for="theme-forest"] {
+      border-color: var(--primary);
+    }
+
+    .features {
+      width: min(1120px, calc(100% - 40px));
+      margin: 26px auto 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 22px;
+      border: 1px solid
+        color-mix(in srgb, var(--primary), transparent 88%);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 14px;
+      background: var(--soft);
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .feature h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero,
+      .theme-panel,
+      .features {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero {
+        margin-top: 12px;
+        border-radius: 23px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .swatch {
+        padding: 0 11px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <input class="theme-choice" type="radio" name="theme" id="theme-purple" checked>
+  <input class="theme-choice" type="radio" name="theme" id="theme-ocean">
+  <input class="theme-choice" type="radio" name="theme" id="theme-sunset">
+  <input class="theme-choice" type="radio" name="theme" id="theme-forest">
 
-    <div class="main">
-        <nav>
-            <span><img width="53" src="assets/images/logo.svg" alt=""></span>
-            <div>
-                <button class="btn">English</button>
-                <button class="btn btn-red-sm">Sign In</button>
-            </div>
-        </nav>
-        <div class="box">
+  <div class="site">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-mark">C</span>
+        Color Studio
+      </div>
+      <a class="nav-link" href="#themes">Explore themes</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">A little color goes a long way</p>
+          <h1>Make your<br>world <span>brighter.</span></h1>
+          <p class="intro">
+            Pick a palette and watch the whole page change. This colorful
+            little demo uses CSS variables to keep every theme in sync.
+          </p>
+          <a class="button" href="#themes">Choose a color</a>
         </div>
-        <div class="hero">
-            <span>Enjoy big movies, hit series and more from ₹ 149.</span>
-            <span>Join today. Cancel anytime.</span>
-            <span>Ready to watch? Enter your email to create or restart your membership.</span>
-            <div class="hero-buttons">
-                <input type="text" placeholder="Email Address">
-                <button class="btn btn-red">Get Started &gt;</button>
-            </div>
+      </section>
+
+      <section class="theme-panel" id="themes" aria-label="Choose a color theme">
+        <div class="theme-title">Choose your palette</div>
+        <div class="swatches">
+          <label class="swatch" for="theme-purple">
+            <span class="swatch-dot purple-dot"></span>Berry
+          </label>
+          <label class="swatch" for="theme-ocean">
+            <span class="swatch-dot ocean-dot"></span>Ocean
+          </label>
+          <label class="swatch" for="theme-sunset">
+            <span class="swatch-dot sunset-dot"></span>Sunset
+          </label>
+          <label class="swatch" for="theme-forest">
+            <span class="swatch-dot forest-dot"></span>Forest
+          </label>
         </div>
+      </section>
 
-        <div class="separation"></div>
-
-    </div>
-
-    <section class="first">
-        <div>
-            <span>Enjoy on your TV</span>
-            <span>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</span>
-        </div>
-
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="">
-            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-in-0819.m4v"
-                autoplay loop muted></video>
-        </div>
-    </section>
-    <div class="separation"></div>
-
-    <section class="first second">
-
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="">
-
-        </div>
-        <div>
-            <span>Download your shows to watch offline</span>
-            <span>Save your favourites easily and always have something to watch.</span>
-        </div>
-    </section>
-
-    <div class="separation"></div>
-    <section class="first third">
-        <div>
-            <span>Watch everywhere</span>
-            <span>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</span>
-        </div>
-
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="">
-            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-devices-in.m4v"
-                autoplay loop muted></video>
-        </div>
-    </section>
-    <div class="separation"></div>
-
-
-    <section class="first second">
-
-        <div class="secImg">
-            <img src="https://occ-0-2849-3646.1.nflxso.net/dnm/api/v6/19OhWN2dO19C9txTON9tvTFtefw/AAAABVr8nYuAg0xDpXDv0VI9HUoH7r2aGp4TKRCsKNQrMwxzTtr-NlwOHeS8bCI2oeZddmu3nMYr3j9MjYhHyjBASb1FaOGYZNYvPBCL.png?r=54d"
-                alt="">
-
-        </div>
-        <div>
-            <span>Create profiles for kids</span>
-            <span>Send children on adventures with their favourite characters in a space made just for them—free with
-                your membership.</span>
-        </div>
-    </section>
-
-    <div class="separation"></div>
-
-    <section class="faq">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faqbox">
-            <span>What is NetFlix</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-        </div>
-        <div class="faqbox">
-            <span>How much does Netflix cost?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-        </div>
-        <div class="faqbox">
-            <span>What can I watch on Netflix?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-        </div>
-        <div class="faqbox">
-            <span>Where can I watch?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-        </div>
-    </section>
-    <div class="separation"></div>
-
-    <footer>
-        <div class="questions">
-            Questions? Call 000-800-919-1694
-        </div>
-        <div class="footer">
-            <div class="footer-item"> 
-                <a href="faq">Investor Relations</a>
-                <a href="faq">Jobs</a>
-                <a href="faq">Ways to Watch</a>
-                <a href="faq">Terms of Use</a>
-            </div>
-
-            <div class="footer-item"> 
-                <a href="faq">Help Centre</a>
-                <a href="faq">Account</a>
-                <a href="faq">Speed Test</a>
-                <a href="faq">Legal Notices</a>
-            </div>
-            <div class="footer-item">
-                <a href="faq">Media Centre</a>
-                <a href="faq">Privacy</a>
-                <a href="faq">Cookie Preferences</a> 
-                <a href="faq">Corporate</a>
-            </div>
-
-            <div class="footer-item">
-                <a href="faq">Contact Us</a>
-                <a href="faq">Speed Test</a> 
-                <a href="faq">Legal Notices</a> 
-                <a href="faq">Only on Netflix</a>
-            </div>
-        </div>
-    </footer>
+      <section class="features" aria-label="Color Studio features">
+        <article class="feature">
+          <div class="feature-icon">✦</div>
+          <h2>Pick a mood</h2>
+          <p>Try a bright berry blend, a cool ocean palette, a warm sunset, or a fresh forest look.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">◉</div>
+          <h2>One palette, everywhere</h2>
+          <p>CSS custom properties update the page background, text, buttons, and accents together.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">↗</div>
+          <h2>Built with CSS</h2>
+          <p>Choose a theme using the controls above. The palette switch works with HTML and CSS alone.</p>
+        </article>
+      </section>
+    </main>
+  </div>
 </body>
-
 </html>

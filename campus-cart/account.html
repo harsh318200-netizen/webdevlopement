@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | CampusCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html#catalog">Categories</a>
+      <a href="help.html">Help</a>
+      <a class="active" href="account.html">Account</a>
+    </nav>
+    <a class="cart-link" href="cart.html">Bag <span>→</span></a>
+  </header>
+
+  <main class="account-page" id="main-content">
+    <section class="account-card">
+      <div class="account-art" aria-hidden="true">✦</div>
+      <div class="account-copy">
+        <p class="kicker">Your CampusCart</p>
+        <h1>Welcome<br><span>back.</span></h1>
+        <p class="account-intro">This sample sign-in page is part of the CampusCart coursework project.</p>
+
+        <form class="account-form" action="#account" method="post" id="account">
+          <label for="account-email">Email address</label>
+          <input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+          <label for="account-password">Password</label>
+          <input id="account-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+
+          <button class="button button-dark" type="submit">Sign in <span>→</span></button>
+          <p class="form-note">Demo only. This form does not create an account or store information.</p>
+        </form>
+
+        <p class="account-switch">Want to browse first? <a href="products.html">Explore the shop</a>.</p>
+        <p class="account-switch">Have a sample order to view? <a href="orders.html">Check its progress</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <p>Useful finds for student life.</p>
+    <small>Student project · HTML and CSS</small>
+  </footer>
+</body>
+</html>

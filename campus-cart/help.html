@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Contact | CampusCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html#catalog">Categories</a>
+      <a href="cart.html">Bag</a>
+      <a class="active" href="help.html">Help</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <a class="cart-link" href="products.html">Shop now <span>↗</span></a>
+  </header>
+
+  <main class="help-page" id="main-content">
+    <section class="shop-banner help-banner">
+      <p class="kicker">Here when you need us</p>
+      <h1>Questions?<br><span>We can help.</span></h1>
+      <p>Find quick answers or send a note to the CampusCart team.</p>
+    </section>
+
+    <section class="help-grid">
+      <div>
+        <p class="kicker">Quick answers</p>
+        <h2>Frequently asked questions</h2>
+        <details class="faq-item">
+          <summary>How do I browse products?</summary>
+          <p>Open the Shop page and choose a category filter. You can switch between all items, tech, study supplies, room essentials, and everyday products.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I place a real order?</summary>
+          <p>No. CampusCart is a coursework demo. Its sample bag and checkout link do not save an order or collect payment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I contact the project team?</summary>
+          <p>Use the sample contact form. It shows a front-end form layout and does not send messages to a server.</p>
+        </details>
+      </div>
+
+      <section class="contact-card" id="contact">
+        <p class="kicker">Say hello</p>
+        <h2>Send a message</h2>
+        <form class="contact-form" action="#contact" method="post">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+
+          <button class="button button-dark" type="submit">Send message <span>→</span></button>
+          <small>This demo form does not send or store your information.</small>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <p>Useful finds for student life.</p>
+    <small>Student project · HTML and CSS</small>
+  </footer>
+</body>
+</html>

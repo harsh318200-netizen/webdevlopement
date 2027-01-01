@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order updates | CampusCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html#catalog">Categories</a>
+      <a href="help.html">Help</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <a class="cart-link" href="cart.html">Bag <span>→</span></a>
+  </header>
+
+  <main class="orders-page" id="main-content">
+    <section class="shop-banner orders-banner">
+      <p class="kicker">A sample order journey</p>
+      <h1>Good things<br><span>are on the way.</span></h1>
+      <p>See how an order update page could look in a connected store.</p>
+    </section>
+
+    <section class="order-lookup">
+      <form class="lookup-form" action="#sample-order" method="post">
+        <label for="order-id">Order number</label>
+        <input id="order-id" name="order" type="text" placeholder="For example, CC-2048">
+        <button class="button button-dark" type="submit">Look up order <span>→</span></button>
+      </form>
+      <p class="form-note">This sample form does not look up or store real orders.</p>
+    </section>
+
+    <section class="sample-order" id="sample-order" aria-label="Example order status">
+      <div class="sample-order-heading">
+        <div><p class="kicker">Example only</p><h2>Order CC-2048</h2></div>
+        <span class="status-pill">On its way</span>
+      </div>
+      <div class="progress-track" aria-label="Order progress: packed, shipped, delivered">
+        <div class="progress-step complete"><span>✓</span><strong>Confirmed</strong></div>
+        <div class="progress-step complete"><span>✓</span><strong>Packed</strong></div>
+        <div class="progress-step current"><span>3</span><strong>On its way</strong></div>
+        <div class="progress-step"><span>4</span><strong>Delivered</strong></div>
+      </div>
+      <p class="sample-order-note">Estimated delivery: 2–3 working days · Wireless Headphones</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <p>Useful finds for student life.</p>
+    <small>Student project · HTML and CSS</small>
+  </footer>
+</body>
+</html>

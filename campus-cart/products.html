@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | CampusCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="products.html">Shop</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="help.html">Help</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <a class="cart-link" href="cart.html">Bag <span>→</span></a>
+  </header>
+
+  <main id="main-content">
+    <section class="shop-banner">
+      <p class="kicker">The CampusCart edit</p>
+      <h1>Small things.<br><span>Big difference.</span></h1>
+      <p>Browse the essentials that help make campus days smoother.</p>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="section-heading catalog-heading">
+        <div><p class="kicker">Shop all</p><h2>Good picks for you</h2></div>
+        <p class="catalog-count">8 handy finds</p>
+      </div>
+
+      <input class="filter-input" type="radio" name="category" id="filter-all" checked>
+      <input class="filter-input" type="radio" name="category" id="filter-tech">
+      <input class="filter-input" type="radio" name="category" id="filter-study">
+      <input class="filter-input" type="radio" name="category" id="filter-room">
+      <input class="filter-input" type="radio" name="category" id="filter-everyday">
+
+      <div class="filter-bar" aria-label="Filter products by category">
+        <label for="filter-all">All items</label>
+        <label for="filter-tech">Tech & audio</label>
+        <label for="filter-study">Study supplies</label>
+        <label for="filter-room">Room essentials</label>
+        <label for="filter-everyday">Everyday</label>
+      </div>
+
+      <div class="product-grid catalog-grid">
+        <article class="product-card tech">
+          <a class="product-visual visual-purple" href="product.html" aria-label="View wireless headphones"><span>🎧</span><small>TOP PICK</small></a>
+          <p class="product-category">Tech & audio</p><h3>Wireless Headphones</h3>
+          <p class="product-bottom"><strong>₹1,899</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card study">
+          <a class="product-visual visual-yellow" href="product.html" aria-label="View study planner"><span>📓</span><small>STUDY SMART</small></a>
+          <p class="product-category">Study supplies</p><h3>Weekly Study Planner</h3>
+          <p class="product-bottom"><strong>₹349</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card room">
+          <a class="product-visual visual-blue" href="product.html" aria-label="View desk lamp"><span>💡</span><small>ROOM GLOW</small></a>
+          <p class="product-category">Room essentials</p><h3>Adjustable Desk Lamp</h3>
+          <p class="product-bottom"><strong>₹799</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card everyday">
+          <a class="product-visual visual-green" href="product.html" aria-label="View reusable bottle"><span>🥤</span><small>DAILY FAVOURITE</small></a>
+          <p class="product-category">Everyday</p><h3>Reusable Water Bottle</h3>
+          <p class="product-bottom"><strong>₹499</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card tech">
+          <a class="product-visual visual-pink" href="product.html" aria-label="View wireless mouse"><span>🖱️</span><small>DESK READY</small></a>
+          <p class="product-category">Tech & audio</p><h3>Wireless Mouse</h3>
+          <p class="product-bottom"><strong>₹699</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card study">
+          <a class="product-visual visual-orange" href="product.html" aria-label="View notebook set"><span>📒</span><small>SET OF THREE</small></a>
+          <p class="product-category">Study supplies</p><h3>Notebook Set</h3>
+          <p class="product-bottom"><strong>₹249</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card room">
+          <a class="product-visual visual-lilac" href="product.html" aria-label="View cushion"><span>🛋️</span><small>SOFT TOUCH</small></a>
+          <p class="product-category">Room essentials</p><h3>Cloud-soft Cushion</h3>
+          <p class="product-bottom"><strong>₹599</strong><a href="product.html">View item</a></p>
+        </article>
+        <article class="product-card everyday">
+          <a class="product-visual visual-mint" href="product.html" aria-label="View lunch box"><span>🍱</span><small>PACK & GO</small></a>
+          <p class="product-category">Everyday</p><h3>Stackable Lunch Box</h3>
+          <p class="product-bottom"><strong>₹449</strong><a href="product.html">View item</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="index.html"><span class="logo-icon">C</span>CampusCart</a>
+    <p>Useful finds for student life.</p>
+    <small>Student project · HTML and CSS</small>
+  </footer>
+</body>
+</html>

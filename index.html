@@ -1,134 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lago di Braies Card</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Float & Clear</title>
+    <style>
+        .cards{
+            border: 2px solid black;
+            display: flow-root;
+        }
+        
+        img{
+            float:left;
+        }
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 28px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #e8eff2;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+        .card{
+            border: 2px solid red;
+        }
 
-    .card {
-      width: 368px;
-      max-width: 100%;
-      padding: 9px;
-      overflow: hidden;
-      border: 2px solid #d3e0e6;
-      border-radius: 19px;
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(30, 55, 70, 0.04);
-    }
-
-    .card-image {
-      display: block;
-      width: 100%;
-      height: 267px;
-      object-fit: cover;
-      border-radius: 14px;
-    }
-
-    .content {
-      padding: 19px 12px 8px;
-    }
-
-    .tags {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .tag {
-      padding: 4px 10px;
-      border: 1px solid #e1e8ed;
-      border-radius: 20px;
-      color: #7b8b98;
-      font-size: 14px;
-    }
-
-    h1 {
-      margin: 0 0 20px;
-      color: #203540;
-      font-size: 29px;
-      font-weight: 500;
-    }
-
-    .description {
-      margin: 0;
-      color: #8795a1;
-      font-size: 17px;
-      line-height: 1.55;
-    }
-
-    .button-row {
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .read-more {
-      min-width: 126px;
-      padding: 13px 22px;
-      border: 0;
-      border-radius: 25px;
-      background: #e0f0ff;
-      color: #1680e9;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .read-more:hover {
-      background: #cfe7ff;
-    }
-
-    @media (max-width: 420px) {
-      .card-image {
-        height: 230px;
-      }
-
-      .content {
-        padding-right: 8px;
-        padding-left: 8px;
-      }
-    }
-  </style>
+        .card:nth-child(3){
+            background-color: aqua;
+            clear:both;
+        }
+    </style>
 </head>
 <body>
-  <article class="card">
-    <img
-      class="card-image"
-      src="lake_photo.png"
-      alt="Lake, mountains, and wooden boats at Lago di Braies"
-    >
-
-    <div class="content">
-      <div class="tags">
-        <span class="tag">Nature</span>
-        <span class="tag">Lake</span>
-      </div>
-
-      <h1>Lago di Braies</h1>
-
-      <p class="description">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-        Consectetur sodales morbi dignissim sed diam pharetra
-        vitae ipsum odio.
-      </p>
-
-      <div class="button-row">
-        <button class="read-more" type="button">Read More</button>
-      </div>
+    <div class="cards">
+        <img src="https://media.istockphoto.com/id/928826678/photo/two-men-relaxing-and-fishing.jpg?s=2048x2048&w=is&k=20&c=fSG5LG9kxLNzjG9_YI1bXdz3-gD7UW2e2bd9arD5Vm8=" alt="" width="230">
+        <div class="card">
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Commodi fugiat ab tenetur praesentium sequi, nisi nesciunt officiis magnam ut at voluptatibus sapiente ducimus deleniti esse alias nihil. Soluta iure ipsum voluptatibus assumenda ratione ut?</p>
+        </div>
+        <div class="card">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Inventore explicabo dignissimos a et sapiente sunt assumenda cupiditate veniam cumque ipsa? Autem quod, id itaque velit cupiditate ea quia sit laudantium asperiores. Culpa fuga libero odio consequatur et totam ratione tempore eos ipsum, soluta omnis, fugiat facere? Quam neque a pariatur debitis quos vero maiores, porro, voluptatum earum corporis deserunt dolore ipsa! Explicabo ea ipsum possimus fugiat accusantium, incidunt ducimus. Assumenda nulla beatae dolores, recusandae voluptates non dolorem ut, obcaecati minus ducimus officiis in impedit. Quas cupiditate totam quis. Tempora praesentium similique cumque dolores ipsa commodi nobis itaque vero, est fugiat, accusantium maiores quos beatae quaerat quibusdam officia corrupti. Quaerat eaque magni error fugit nihil. Asperiores libero minus velit assumenda quo repellendus doloribus officia unde facere commodi a ab porro, repudiandae quidem! Officia, earum. Aliquam, id? Praesentium temporibus distinctio architecto asperiores consequatur provident reiciendis corrupti, nostrum nam hic voluptatem minima. Cum assumenda iste iusto. Adipisci quaerat labore suscipit minus libero ratione quidem recusandae neque. Eveniet amet animi quas quod facilis dicta, fugiat praesentium laborum, a delectus culpa cumque. Fugiat alias suscipit nostrum repellat nesciunt repudiandae enim provident iste a quo? Facere reiciendis ut illo quis blanditiis ipsa tempora, eos cupiditate corrupti ex alias laboriosam velit impedit eveniet asperiores sunt aperiam maxime earum explicabo? Modi cupiditate voluptatibus perspiciatis consequuntur quis, aut commodi, error libero, expedita debitis accusamus rem illo mollitia! Natus, repellat velit enim quaerat eius voluptate odio adipisci fuga accusantium officiis quidem perferendis qui fugiat amet! Nulla quisquam praesentium omnis excepturi officiis, quasi similique vero, unde, quos quo aperiam numquam! Dolorem, ea. Dignissimos blanditiis, quia quibusdam deserunt doloribus tempora perferendis pariatur dolore itaque voluptates mollitia fugiat deleniti tempore commodi. Doloribus facilis molestiae repellat possimus eligendi voluptatibus hic quos maiores architecto magni enim fugit, reiciendis, adipisci esse, illo exercitationem assumenda id? Laboriosam, temporibus odit? Facere ratione repellendus laudantium laborum incidunt voluptatibus explicabo deleniti iusto dolorum nisi dicta fugiat saepe qui molestias commodi non dolor aperiam unde provident optio, enim omnis quidem. Nulla molestias officia numquam.</div>
+        <div class="card">Card 3</div>
     </div>
-  </article>
 </body>
 </html>

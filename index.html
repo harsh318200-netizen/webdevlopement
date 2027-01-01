@@ -4,64 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS MultiColor Website</title>
+    <title>Css Transform</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap');
-    </style>
-    <style>
-
-        /* :root{
-            --primary-color: #ad5afacc;
-            --text-color: white;
-            --secondary-color: #e3cff5cc;
-        } */
-
-        :root{
-            --primary-color: #061872cc;
-            --text-color: white;
-            --secondary-color: #6ea5fccc;
-        }
-        
-        body{
-            background-color: var(--secondary-color);
-        }
         * {
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
         }
 
-        nav {
-            background-color: var(--primary-color);
-            padding: 12px 0;
+        .box {
+            height: 50px;
+            width: 50px;
+            background-color: beige;
+            border: 2px solid black;
+            transform: rotate(0.125turn);
+            transform-origin: -50% -50%;
+            /* transform: rotateZ(9deg); */
+            /* transform: skewY(34deg); */
+            /* transform: translateY(100%) skewX(40deg) translateX(45%); */
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        ul li{
-            list-style: none;
-            display: inline;
-            padding: 23px;
-            font-weight: bolder;
-            
-        }
-
-        ul li a{
-            color: var(--text-color);
-            text-decoration: none;
+        .container {
+            margin: 55px;
+            width: 100vw;
+            height: 80vh;
+            border: 2px solid purple;
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/">About</a></li>
-                <li><a href="/">Services</a></li>
-                <li><a href="/">Contact Us</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="container">
+        <div class="box">
+            box
+        </div>
+    </div>
 </body>
 
 </html>
